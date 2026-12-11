@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,url}
+\title{Test 09: Auditoría y limpieza de datos estructurales}
+\author{Scarlette Vargas Guerrero}
+\date{11 de diciembre de 2026}
+\begin{document}
+\maketitle
+\section{Objetivo y diagnóstico}
+Se audita el CSV suministrado para obtener deflexiones en una unidad común y separar los datos por viga. El archivo contiene 71 registros de 14 vigas, con origen declarado sintético analítico con cortante. Se inspeccionaron los faltantes por columna, duplicados exactos, dimensiones no positivas y unidades de deflexión.
+
+\begin{table}[h!]
+\centering
+\caption{Estado antes y después del tratamiento.}
+\begin{tabular}{lrr}
+\toprule
+Indicador & Antes & Después\\
+\midrule
+Registros & 71 & 67\\
+Vigas distintas & 14 & 14\\
+Filas con faltantes & 2 & 0\\
+Duplicados adicionales & 1 & 0\\
+Geometrías inválidas & 1 & 0\\
+Deflexiones en m & 7 & 0\\
+Deflexiones en mm & 64 & 67\\
+Unidades no reconocidas & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Política de limpieza}
+Se excluyen las filas con valores faltantes, sin imputar: falta $E$ en V013/C01 (línea 7) y $P$ en V015/C02 (línea 18). Se descarta V016/C05 (línea 26), pues su ancho es $-0,25$ m. Se conserva la primera aparición de V013/C03 (línea 9) y se elimina su duplicado exacto (línea 72). La numeración incluye el encabezado. Las cuatro exclusiones son distintas.
+
+Se convierten las siete deflexiones expresadas en metros según la unidad explícita:
+\[
+\delta_{\rm mm}=\begin{cases}1000\delta_{\rm valor},&\text{unidad m},\\
+\delta_{\rm valor},&\text{unidad mm}.
+\end{cases}
+\]
+Por ejemplo, V012/C01 pasa de $0,000134946$ m a $0,134946$ mm. El CSV limpio contiene una sola columna de deflexión (\texttt{delta\_mm}), conserva el origen y la línea original, y no modifica los demás valores. El JSON de calidad registra las filas rechazadas, los motivos y las conversiones. Se comprueba que $71=67+4$.
+
+\newpage
+\section{Partición y comprobación}
+Los casos de una misma viga comparten propiedades geométricas y mecánicas, por lo que la unidad de partición es \texttt{beam\_id}, no la fila. Se ordenan los IDs, se permutan con semilla 42 y se realiza una división aproximada 60/20/20 por viga.
+
+\begin{table}[h!]
+\centering
+\caption{Distribución de registros por subconjunto.}
+\begin{tabular}{lrr}
+\toprule
+Subconjunto & Vigas & Registros\\
+\midrule
+Train & 8 & 40\\
+Validation & 3 & 13\\
+Test & 3 & 14\\
+\midrule
+Total & 14 & 67\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los IDs de cada grupo se registran en \texttt{particiones.json}. Se verifica mediante conjuntos que las tres intersecciones por pares son vacías y que la unión cubre las 14 vigas. No se aplica escalamiento; si se requiere posteriormente, la media y desviación (u otros parámetros) deben estimarse solo en train y reutilizarse sin ajuste en validation y test, para evitar fuga de información \cite{sklearn}.
+
+El script \texttt{inicio\_auditoria.py} genera el CSV limpio y ambos JSON. Se añade una comprobación independiente con lectura CSV y aritmética decimal (tolerancia absoluta $10^{-12}$ mm) para contrastar las conversiones, las exclusiones, los campos conservados y la partición. La ejecución de esta comprobación fue satisfactoria.
+
+\section{Conclusiones y limitaciones}
+El tratamiento elimina cuatro registros y homogeneiza las unidades de los 67 restantes. Se evita la dependencia cruzada por ID de viga, pero disponer de solo tres vigas en validación y tres en prueba limita la estabilidad de una evaluación predictiva. El conjunto no permite demostrar generalización a estructuras reales, seguridad ni precisión de un modelo entrenado. No se entrenó una red ni se realizaron ensayos o simulaciones MAPDL.
+
+\section*{Declaración de uso de IA}
+Se utilizó ChatGPT como apoyo en la programación, el análisis de datos y la redacción. Los resultados provienen del CSV suministrado y se comprobaron mediante la ejecución del código y la verificación de conversiones y particiones.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

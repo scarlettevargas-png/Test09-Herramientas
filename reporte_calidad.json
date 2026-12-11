@@ -1,0 +1,188 @@
+{
+  "politica": {
+    "faltantes": "Excluir fila sin imputar.",
+    "duplicados": "Duplicado exacto en todas las columnas; conservar primera aparición.",
+    "geometria_invalida": "Excluir si L_m, b_m o h_m <= 0.",
+    "unidad_invalida": "Excluir si unidad_delta no es m o mm.",
+    "conversion": "Multiplicar por 1000 si m; conservar valor si mm.",
+    "orden": "Auditar original; excluir unión de defectos; convertir retenidas.",
+    "fila_csv": "Numeración desde 1, encabezado en línea 1."
+  },
+  "antes": {
+    "filas": 71,
+    "vigas": 14,
+    "faltantes_por_columna": {
+      "beam_id": 0,
+      "case_id": 0,
+      "L_m": 0,
+      "b_m": 0,
+      "h_m": 0,
+      "E_Pa": 1,
+      "P_N": 1,
+      "nu": 0,
+      "delta_valor": 0,
+      "origen": 0,
+      "unidad_delta": 0
+    },
+    "filas_por_defecto": {
+      "faltantes": 2,
+      "duplicados": 1,
+      "geometria_invalida": 1,
+      "unidad_invalida": 0
+    },
+    "unidades_delta": {
+      "mm": 64,
+      "m": 7
+    }
+  },
+  "despues": {
+    "filas": 67,
+    "vigas": 14,
+    "faltantes_por_columna": {
+      "beam_id": 0,
+      "case_id": 0,
+      "L_m": 0,
+      "b_m": 0,
+      "h_m": 0,
+      "E_Pa": 0,
+      "P_N": 0,
+      "nu": 0,
+      "delta_valor": 0,
+      "origen": 0,
+      "unidad_delta": 0
+    },
+    "filas_por_defecto": {
+      "faltantes": 0,
+      "duplicados": 0,
+      "geometria_invalida": 0,
+      "unidad_invalida": 0
+    },
+    "unidades_delta": {
+      "mm": 67
+    }
+  },
+  "filas_detectadas": {
+    "faltantes": [
+      {
+        "fila_csv": 7,
+        "beam_id": "V013",
+        "case_id": "C01"
+      },
+      {
+        "fila_csv": 18,
+        "beam_id": "V015",
+        "case_id": "C02"
+      }
+    ],
+    "duplicados": [
+      {
+        "fila_csv": 72,
+        "beam_id": "V013",
+        "case_id": "C03"
+      }
+    ],
+    "geometria_invalida": [
+      {
+        "fila_csv": 26,
+        "beam_id": "V016",
+        "case_id": "C05"
+      }
+    ],
+    "unidad_invalida": []
+  },
+  "filas_rechazadas": [
+    {
+      "fila_csv": 7,
+      "beam_id": "V013",
+      "case_id": "C01",
+      "motivos": [
+        "faltantes"
+      ]
+    },
+    {
+      "fila_csv": 18,
+      "beam_id": "V015",
+      "case_id": "C02",
+      "motivos": [
+        "faltantes"
+      ]
+    },
+    {
+      "fila_csv": 26,
+      "beam_id": "V016",
+      "case_id": "C05",
+      "motivos": [
+        "geometria_invalida"
+      ]
+    },
+    {
+      "fila_csv": 72,
+      "beam_id": "V013",
+      "case_id": "C03",
+      "motivos": [
+        "duplicados"
+      ]
+    }
+  ],
+  "unidades_reconvertidas": 7,
+  "conversiones": [
+    {
+      "fila_csv": 2,
+      "beam_id": "V012",
+      "case_id": "C01",
+      "delta_original_m": 0.000134946,
+      "delta_mm": 0.13494599999999998
+    },
+    {
+      "fila_csv": 13,
+      "beam_id": "V014",
+      "case_id": "C02",
+      "delta_original_m": 0.000856275,
+      "delta_mm": 0.856275
+    },
+    {
+      "fila_csv": 24,
+      "beam_id": "V016",
+      "case_id": "C03",
+      "delta_original_m": 0.002540405,
+      "delta_mm": 2.540405
+    },
+    {
+      "fila_csv": 35,
+      "beam_id": "V018",
+      "case_id": "C04",
+      "delta_original_m": 0.00095635,
+      "delta_mm": 0.95635
+    },
+    {
+      "fila_csv": 46,
+      "beam_id": "V020",
+      "case_id": "C05",
+      "delta_original_m": 0.00048766,
+      "delta_mm": 0.48766
+    },
+    {
+      "fila_csv": 57,
+      "beam_id": "V023",
+      "case_id": "C01",
+      "delta_original_m": 0.000124204,
+      "delta_mm": 0.124204
+    },
+    {
+      "fila_csv": 68,
+      "beam_id": "V025",
+      "case_id": "C02",
+      "delta_original_m": 0.000302765,
+      "delta_mm": 0.30276499999999995
+    }
+  ],
+  "unidades_salida": {
+    "L_m": "m",
+    "b_m": "m",
+    "h_m": "m",
+    "E_Pa": "Pa",
+    "P_N": "N",
+    "nu": "adimensional",
+    "delta_mm": "mm"
+  }
+}
