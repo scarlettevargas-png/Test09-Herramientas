@@ -17,4 +17,8 @@ El CSV original no se modifica. Se excluyen filas con faltantes, geometría no p
 
 Se obtienen 67 de 71 registros, con 7 conversiones y 14 vigas. La partición por ID, con semilla 42, reserva 8/3/3 vigas. No se escala ni entrena un modelo; si se escala, estimar parámetros exclusivamente en train. Los datos son sintéticos de origen analítico con cortante, no mediciones ni resultados de MAPDL.
 
+## Informe
+
+Compilar `main.tex` con pdfLaTeX, BibTeX y dos pasadas adicionales de pdfLaTeX; también puede cargarse con `referencias.bib` en Overleaf. La declaración de IA está en el informe. El PDF entregado se generó desde estas fuentes.
+
 
